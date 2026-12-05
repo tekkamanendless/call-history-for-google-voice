@@ -85,7 +85,7 @@ type DBContact struct {
 }
 
 func (c *CallsPage) OnMount(ctx app.Context) {
-	slog.InfoContext(ctx.Context, "CallPage: OnMount")
+	slog.InfoContext(ctx.Context, "CallsPage: OnMount")
 
 	c.ready = false
 	c.loggedIn = false
@@ -121,13 +121,13 @@ func (c *CallsPage) OnMount(ctx app.Context) {
 		jsTimezone := app.Window().Get("Intl").Call("DateTimeFormat").Call("resolvedOptions").Get("timeZone").String()
 		timezone, err := time.LoadLocation(jsTimezone)
 		if err != nil {
-			slog.ErrorContext(ctx.Context, "CallPage: OnMount: could not load timezone", "jsTimezone", jsTimezone, "err", err)
+			slog.ErrorContext(ctx.Context, "CallsPage: OnMount: could not load timezone", "jsTimezone", jsTimezone, "err", err)
 		} else {
 			c.timezone = timezone
-			slog.InfoContext(ctx.Context, "CallPage: OnMount: loaded timezone", "timezone", timezone)
+			slog.InfoContext(ctx.Context, "CallsPage: OnMount: loaded timezone", "timezone", timezone)
 		}
 	}
-	slog.InfoContext(ctx.Context, "CallPage: OnMount: timezone", "timezone", c.timezone)
+	slog.InfoContext(ctx.Context, "CallsPage: OnMount: timezone", "timezone", c.timezone)
 
 	c.contacts = []DBContact{}
 	c.contactByPhoneNumber = map[string]DBContact{}
@@ -146,7 +146,7 @@ func (c *CallsPage) OnMount(ctx app.Context) {
 
 	{
 		loginCallback := func(token oauth2.Token) {
-			slog.InfoContext(ctx.Context, "CallPage: OnMount: loginCallback", "token", token)
+			slog.InfoContext(ctx.Context, "CallsPage: OnMount: loginCallback", "token", token)
 			c.userToken = &token
 			ctx.SetState("user-token", *c.userToken).Persist()
 
@@ -154,7 +154,7 @@ func (c *CallsPage) OnMount(ctx app.Context) {
 		}
 
 		errorCallback := func(err error) {
-			slog.ErrorContext(ctx.Context, "CallPage: OnMount: errorCallback.", "err", err)
+			slog.ErrorContext(ctx.Context, "CallsPage: OnMount: errorCallback.", "err", err)
 		}
 
 		c.authClient = googleoauthjs.NewTokenClient(ctx.Context,
@@ -176,43 +176,43 @@ func (c *CallsPage) OnMount(ctx app.Context) {
 		ctx.GetState("user-info", &c.userInfo)
 
 		if c.userToken != nil && c.userToken.AccessToken != "" {
-			slog.InfoContext(ctx.Context, "CallPage: OnMount: Saved token found.", "token", c.userToken)
+			slog.InfoContext(ctx.Context, "CallsPage: OnMount: Saved token found.", "token", c.userToken)
 
 			if c.tokenIsExpired(ctx) {
-				slog.InfoContext(ctx.Context, "CallPage: OnMount: Token is expired, refreshing token.")
+				slog.InfoContext(ctx.Context, "CallsPage: OnMount: Token is expired, refreshing token.")
 
 				err := c.refreshToken(ctx)
 				if err != nil {
-					slog.ErrorContext(ctx.Context, "CallPage: OnMount: Could not refresh token.", "err", err)
+					slog.ErrorContext(ctx.Context, "CallsPage: OnMount: Could not refresh token.", "err", err)
 				} else {
-					slog.InfoContext(ctx.Context, "CallPage: OnMount: Running initial search.")
+					slog.InfoContext(ctx.Context, "CallsPage: OnMount: Running initial search.")
 					c.search(ctx)
 				}
 			} else {
-				slog.InfoContext(ctx.Context, "CallPage: OnMount: Token is not expired, logging in with saved token.")
+				slog.InfoContext(ctx.Context, "CallsPage: OnMount: Token is not expired, logging in with saved token.")
 
 				err := c.setTokenAsPartOfLoginWorkflow(ctx, *c.userToken)
 				if err != nil {
-					slog.ErrorContext(ctx.Context, "CallPage: OnMount: Could not log in with saved token.", "err", err)
+					slog.ErrorContext(ctx.Context, "CallsPage: OnMount: Could not log in with saved token.", "err", err)
 				} else {
-					slog.InfoContext(ctx.Context, "CallPage: OnMount: Running initial search.")
+					slog.InfoContext(ctx.Context, "CallsPage: OnMount: Running initial search.")
 					c.search(ctx)
 				}
 			}
 		}
 
 		c.ready = true
-		slog.InfoContext(ctx.Context, "CallPage: OnMount: Ready.")
+		slog.InfoContext(ctx.Context, "CallsPage: OnMount: Ready.")
 		ctx.Update()
 	})
 }
 
 func (c *CallsPage) OnNav(ctx app.Context) {
-	slog.InfoContext(ctx.Context, "CallPage: OnNav")
+	slog.InfoContext(ctx.Context, "CallsPage: OnNav")
 }
 
 func (c *CallsPage) Render() app.UI {
-	slog.InfoContext(context.TODO(), "CallPage: Render: ready", "ready", c.ready, "loggingIn", c.loggingIn, "loggedIn", c.loggedIn)
+	slog.InfoContext(context.TODO(), "CallsPage: Render: ready", "ready", c.ready, "loggingIn", c.loggingIn, "loggedIn", c.loggedIn)
 
 	return blazar.Page().
 		Body(
@@ -1098,45 +1098,45 @@ func (c *CallsPage) login(ctx app.Context, action app.Action) {
 
 	ctx.Async(func() {
 		err := func() error {
-			slog.InfoContext(ctx.Context, "CallPage: login.")
+			slog.InfoContext(ctx.Context, "CallsPage: login.")
 
 			c.loggingIn = true
-			slog.InfoContext(ctx.Context, "CallPage: login: Started.", "loggingIn", c.loggingIn, "loggedIn", c.loggedIn)
+			slog.InfoContext(ctx.Context, "CallsPage: login: Started.", "loggingIn", c.loggingIn, "loggedIn", c.loggedIn)
 
 			defer func() {
 				c.loggingIn = false
 
-				slog.InfoContext(ctx.Context, "CallPage: login: Complete.", "loggingIn", c.loggingIn, "loggedIn", c.loggedIn)
+				slog.InfoContext(ctx.Context, "CallsPage: login: Complete.", "loggingIn", c.loggingIn, "loggedIn", c.loggedIn)
 
 				ctx.Update()
 			}()
 
 			if c.authClient == nil {
-				slog.ErrorContext(ctx.Context, "CallPage: login: authClient is nil")
+				slog.ErrorContext(ctx.Context, "CallsPage: login: authClient is nil")
 				return fmt.Errorf("authClient is nil")
 			}
 
 			err := c.authClient.RequestAccessToken()
 			if err != nil {
-				slog.ErrorContext(ctx.Context, "CallPage: login: error requesting access token.", "err", err)
+				slog.ErrorContext(ctx.Context, "CallsPage: login: error requesting access token.", "err", err)
 				return fmt.Errorf("failed to refresh token: %w", err)
 			}
 
 			err = c.setTokenAsPartOfLoginWorkflow(ctx, c.authClient.Token())
 			if err != nil {
-				slog.ErrorContext(ctx.Context, "CallPage: login: error logging in with token.", "err", err)
+				slog.ErrorContext(ctx.Context, "CallsPage: login: error logging in with token.", "err", err)
 				return fmt.Errorf("failed to login with token: %w", err)
 			}
 
 			ctx.Defer(func(ctx app.Context) {
-				slog.InfoContext(ctx.Context, "CallPage: login: Running search after Google login.")
+				slog.InfoContext(ctx.Context, "CallsPage: login: Running search after Google login.")
 				c.search(ctx)
 			})
 
 			return nil
 		}()
 		if err != nil {
-			slog.ErrorContext(ctx.Context, "CallPage: login: Render: could not login.", "err", err)
+			slog.ErrorContext(ctx.Context, "CallsPage: login: Render: could not login.", "err", err)
 			blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Closable(true).Bad().Text("Could not sign in with Google: "+err.Error()))
 			return
 		}
@@ -1146,27 +1146,27 @@ func (c *CallsPage) login(ctx app.Context, action app.Action) {
 func (c *CallsPage) setTokenAsPartOfLoginWorkflow(ctx app.Context, token oauth2.Token) error {
 	defer func() {
 		c.loggedIn = true
-		slog.InfoContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: Complete.", "loggingIn", c.loggingIn, "loggedIn", c.loggedIn)
+		slog.InfoContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: Complete.", "loggingIn", c.loggingIn, "loggedIn", c.loggedIn)
 
 		ctx.Update()
 	}()
 
 	tokenSource := oauth2.StaticTokenSource(&token)
-	slog.InfoContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: tokenSource.", "tokenSource", tokenSource)
+	slog.InfoContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: tokenSource.", "tokenSource", tokenSource)
 
 	googleOauthClient, err := googleoauth2.NewService(ctx, option.WithTokenSource(tokenSource))
 	if err != nil {
-		slog.ErrorContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: error creating google oauth client.", "err", err)
+		slog.ErrorContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: error creating google oauth client.", "err", err)
 		return fmt.Errorf("failed to create google oauth client: %w", err)
 	}
 
-	slog.InfoContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: googleOauthClient created.", "googleOauthClient", googleOauthClient)
+	slog.InfoContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: googleOauthClient created.", "googleOauthClient", googleOauthClient)
 	userInfo, err := googleOauthClient.Userinfo.Get().Do()
 	if err != nil {
-		slog.ErrorContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: could not get user info.", "err", err)
+		slog.ErrorContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: could not get user info.", "err", err)
 
 		if retrieveErr, ok := errors.AsType[*googleapi.Error](err); ok {
-			slog.ErrorContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: oauth2 error.", "Code", retrieveErr.Code)
+			slog.ErrorContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: oauth2 error.", "Code", retrieveErr.Code)
 			if retrieveErr.Code == 401 {
 				c.logout(ctx)
 			}
@@ -1174,19 +1174,19 @@ func (c *CallsPage) setTokenAsPartOfLoginWorkflow(ctx app.Context, token oauth2.
 
 		return fmt.Errorf("failed to get user info: %w", err)
 	}
-	slog.InfoContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: userInfo retrieved.", "userInfo", userInfo)
+	slog.InfoContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: userInfo retrieved.", "userInfo", userInfo)
 	c.userInfo = userInfo
 	ctx.SetState("user-info", c.userInfo).Persist()
 
-	slog.InfoContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: Sending snackbar message.", "Email", c.userInfo.Email)
+	slog.InfoContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: Sending snackbar message.", "Email", c.userInfo.Email)
 	blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Closable(true).Text("You are logged in as "+c.userInfo.Email))
 
 	adminClient, err := admin.NewService(ctx, option.WithTokenSource(tokenSource))
 	if err != nil {
-		slog.ErrorContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: could not create admin client.", "err", err)
+		slog.ErrorContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: could not create admin client.", "err", err)
 		return fmt.Errorf("failed to create admin client: %w", err)
 	}
-	slog.InfoContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: adminClient created.", "adminClient", adminClient)
+	slog.InfoContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: adminClient created.", "adminClient", adminClient)
 	c.adminClient = adminClient
 
 	{
@@ -1206,29 +1206,34 @@ func (c *CallsPage) setTokenAsPartOfLoginWorkflow(ctx app.Context, token oauth2.
 			if timeString != "" {
 				t, err := time.Parse(time.RFC3339, timeString)
 				if err != nil {
-					slog.ErrorContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: error parsing contacts-sync time.", "err", err)
+					slog.ErrorContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: error parsing contacts-sync time.", "err", err)
 				} else {
 					startTime = t
 				}
 			}
 		}
-		contacts, err := contactsClient.GetContacts(ctx, googlecontactsfeed.GetContactsOptions{
+
+		getContactsOptions := googlecontactsfeed.GetContactsOptions{
 			MaxResults: 100_000,
-			UpdatedMin: startTime,
-		})
+		}
+		if !startTime.IsZero() {
+			getContactsOptions.UpdatedMin = googlecontactsfeed.QueryTimestamp(startTime.Add(1 * time.Second))
+			slog.InfoContext(ctx.Context, "CallsPage: refreshContacts: getContactsOptions.UpdatedMin", "updatedMin", getContactsOptions.UpdatedMin)
+		}
+		contacts, err := contactsClient.GetContacts(ctx, getContactsOptions)
 		if err != nil {
 			if errors.Is(err, httperror.ErrStatusForbidden) {
 				// The user does not have access to the legacy shared contacts API.
-				slog.InfoContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: user does not have access to the legacy shared contacts API.", "err", err)
+				slog.InfoContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: user does not have access to the legacy shared contacts API.", "err", err)
 
 				// Continue with zero contacts.
 				contacts = []googlecontactsfeed.GoogleContact{}
 			} else {
-				slog.ErrorContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: could not get contacts.", "err", err)
+				slog.ErrorContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: could not get contacts.", "err", err)
 				return fmt.Errorf("failed to get contacts: %w", err)
 			}
 		}
-		slog.InfoContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: Got the contacts.", "contacts", len(contacts))
+		slog.InfoContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: Got the contacts.", "contacts", len(contacts))
 
 		var lastUpdatedTime time.Time
 		for _, contact := range contacts {
@@ -1291,7 +1296,7 @@ func (c *CallsPage) setTokenAsPartOfLoginWorkflow(ctx app.Context, token oauth2.
 		if !lastUpdatedTime.IsZero() {
 			ctx.SetState("contacts-sync", lastUpdatedTime.Add(1*time.Second).Format(time.RFC3339)).Persist()
 		}
-		slog.InfoContext(ctx.Context, "CallPage: setTokenAsPartOfLoginWorkflow: contacts synced.", "lastUpdatedTime", lastUpdatedTime)
+		slog.InfoContext(ctx.Context, "CallsPage: setTokenAsPartOfLoginWorkflow: contacts synced.", "lastUpdatedTime", lastUpdatedTime)
 	}
 
 	return nil
@@ -1310,7 +1315,7 @@ func (c *CallsPage) tokenIsExpired(ctx app.Context) bool {
 
 	tokenInfo, err := c.authClient.TokenInfo(ctx.Context, c.userToken.AccessToken)
 	if err != nil {
-		slog.ErrorContext(ctx.Context, "CallPage: tokenIsExpired: error", "err", err)
+		slog.ErrorContext(ctx.Context, "CallsPage: tokenIsExpired: error", "err", err)
 		return true
 	}
 
@@ -1322,13 +1327,13 @@ func (c *CallsPage) tokenIsExpired(ctx app.Context) bool {
 }
 
 func (c *CallsPage) refreshToken(ctx app.Context) error {
-	slog.InfoContext(ctx.Context, "CallPage: refreshToken")
+	slog.InfoContext(ctx.Context, "CallsPage: refreshToken")
 	if c.authClient == nil {
-		slog.ErrorContext(ctx.Context, "CallPage: refreshToken: authClient is nil")
+		slog.ErrorContext(ctx.Context, "CallsPage: refreshToken: authClient is nil")
 		return fmt.Errorf("authClient is nil")
 	}
 	if c.userInfo == nil {
-		slog.ErrorContext(ctx.Context, "CallPage: refreshToken: userInfo is nil")
+		slog.ErrorContext(ctx.Context, "CallsPage: refreshToken: userInfo is nil")
 		return fmt.Errorf("userInfo is nil")
 	}
 
@@ -1337,13 +1342,13 @@ func (c *CallsPage) refreshToken(ctx app.Context) error {
 		googleoauthjs.WithOverridableLoginHint(c.userInfo.Id),
 	)
 	if err != nil {
-		slog.ErrorContext(ctx.Context, "CallPage: refreshToken: error", "err", err)
+		slog.ErrorContext(ctx.Context, "CallsPage: refreshToken: error", "err", err)
 		return fmt.Errorf("failed to refresh token: %w", err)
 	}
 
 	err = c.setTokenAsPartOfLoginWorkflow(ctx, c.authClient.Token())
 	if err != nil {
-		slog.ErrorContext(ctx.Context, "CallPage: refreshToken: error", "err", err)
+		slog.ErrorContext(ctx.Context, "CallsPage: refreshToken: error", "err", err)
 		return fmt.Errorf("failed to login with token: %w", err)
 	}
 
@@ -1351,7 +1356,7 @@ func (c *CallsPage) refreshToken(ctx app.Context) error {
 }
 
 func (c *CallsPage) logout(ctx app.Context) {
-	slog.InfoContext(ctx.Context, "CallPage: logout")
+	slog.InfoContext(ctx.Context, "CallsPage: logout")
 	c.userInfo = nil
 	ctx.SetState("user-info", nil).Persist()
 
@@ -1375,10 +1380,10 @@ func (c *CallsPage) logout(ctx app.Context) {
 }
 
 func (c *CallsPage) search(ctx app.Context) {
-	slog.InfoContext(ctx.Context, "CallPage: search")
+	slog.InfoContext(ctx.Context, "CallsPage: search")
 
 	if c.adminClient == nil {
-		slog.InfoContext(ctx.Context, "CallPage: search: adminClient is nil")
+		slog.InfoContext(ctx.Context, "CallsPage: search: adminClient is nil")
 		return
 	}
 
@@ -1405,7 +1410,7 @@ func (c *CallsPage) search(ctx app.Context) {
 		if c.configuration.StartTimeString != "" {
 			t, err := time.Parse(time.DateOnly, c.configuration.StartTimeString)
 			if err != nil {
-				slog.ErrorContext(ctx.Context, "CallPage: search: error", "err", err)
+				slog.ErrorContext(ctx.Context, "CallsPage: search: error", "err", err)
 				return
 			}
 			startTime = &t
@@ -1413,13 +1418,13 @@ func (c *CallsPage) search(ctx app.Context) {
 		if c.configuration.EndTimeString != "" {
 			t, err := time.Parse(time.DateOnly, c.configuration.EndTimeString)
 			if err != nil {
-				slog.ErrorContext(ctx.Context, "CallPage: search: error", "err", err)
+				slog.ErrorContext(ctx.Context, "CallsPage: search: error", "err", err)
 				return
 			}
 			endTime = &t
 		}
 	default:
-		slog.ErrorContext(ctx.Context, "CallPage: search: unknown timeframe", "timeframe", c.configuration.Timeframe)
+		slog.ErrorContext(ctx.Context, "CallsPage: search: unknown timeframe", "timeframe", c.configuration.Timeframe)
 		return
 	}
 
@@ -1429,10 +1434,10 @@ func (c *CallsPage) search(ctx app.Context) {
 
 	ctx.Async(func() {
 		if c.tokenIsExpired(ctx) {
-			slog.InfoContext(ctx.Context, "CallPage: search: token is expired")
+			slog.InfoContext(ctx.Context, "CallsPage: search: token is expired")
 			err := c.refreshToken(ctx)
 			if err != nil {
-				slog.ErrorContext(ctx.Context, "CallPage: search: error", "err", err)
+				slog.ErrorContext(ctx.Context, "CallsPage: search: error", "err", err)
 				ctx.Dispatch(func(ctx app.Context) {
 					c.searching = false
 				})
@@ -1455,10 +1460,10 @@ func (c *CallsPage) search(ctx app.Context) {
 			if err != nil {
 				var retrieveErr *googleapi.Error
 				if errors.As(err, &retrieveErr) {
-					slog.ErrorContext(ctx.Context, "CallPage: search: oauth2 error", "ErrorCode", retrieveErr.Code)
+					slog.ErrorContext(ctx.Context, "CallsPage: search: oauth2 error", "ErrorCode", retrieveErr.Code)
 				}
 
-				slog.ErrorContext(ctx.Context, "CallPage: search: error", "err", err)
+				slog.ErrorContext(ctx.Context, "CallsPage: search: error", "err", err)
 				ctx.Dispatch(func(ctx app.Context) {
 					c.searching = false
 					ctx.Update()
@@ -1466,7 +1471,7 @@ func (c *CallsPage) search(ctx app.Context) {
 				blazar.SendSnackbarMessage(ctx, "snackbar-message", blazar.SnackbarMessage().Closable(true).Bad().Text("Error searching: "+err.Error()))
 				return
 			}
-			slog.InfoContext(ctx.Context, "CallPage: search: activities", "activities", len(activities.Items))
+			slog.InfoContext(ctx.Context, "CallsPage: search: activities", "activities", len(activities.Items))
 
 			rawActivities = append(rawActivities, activities.Items...)
 
@@ -1536,7 +1541,7 @@ func (c *CallsPage) parseCalls(ctx context.Context, rawActivities []*admin.Activ
 			}
 			t, err := time.Parse(time.RFC3339Nano, rawActivity.Id.Time)
 			if err != nil {
-				slog.ErrorContext(ctx, "CallPage: parseCalls: error", "err", err)
+				slog.ErrorContext(ctx, "CallsPage: parseCalls: error", "err", err)
 				continue
 			}
 
