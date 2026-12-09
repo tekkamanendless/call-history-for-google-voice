@@ -865,10 +865,17 @@ func formatPhoneNumber(phoneNumber string) string {
 	if phoneNumber == "" {
 		return ""
 	}
-	if strings.HasPrefix(phoneNumber, "+1") {
-		localPortion := phoneNumber[2:]
-		if len(localPortion) == 10 {
-			return "(" + localPortion[:3] + ") " + localPortion[3:6] + "-" + localPortion[6:]
+
+	phoneNumber = strings.ReplaceAll(phoneNumber, " ", "")
+	phoneNumber = strings.ReplaceAll(phoneNumber, "-", "")
+	phoneNumber = strings.ReplaceAll(phoneNumber, "(", "")
+	phoneNumber = strings.ReplaceAll(phoneNumber, ")", "")
+
+	phoneNumber = strings.TrimPrefix(phoneNumber, "+1")
+
+	if len(phoneNumber) == 10 {
+		if len(phoneNumber) == 10 {
+			return "(" + phoneNumber[:3] + ") " + phoneNumber[3:6] + "-" + phoneNumber[6:]
 		}
 	}
 	return phoneNumber
@@ -916,8 +923,6 @@ func (c *CallsPage) buildCallRows(calls []*Call) []CallRow {
 
 			if call.RingGroup {
 				ringGroup = true
-			}
-			if call.RingGroup {
 				incomplete = true
 			}
 
@@ -1262,7 +1267,7 @@ func (c *CallsPage) setTokenAsPartOfLoginWorkflow(ctx app.Context, token oauth2.
 
 			phoneNumber := ""
 			if len(contact.GDPhoneNumbers) > 0 {
-				phoneNumber = contact.GDPhoneNumbers[0].Value
+				phoneNumber = formatPhoneNumber(contact.GDPhoneNumbers[0].Value)
 			}
 			emailAddress := ""
 			if len(contact.GDEmails) > 0 {
@@ -1607,13 +1612,13 @@ func (c *CallsPage) parseCalls(ctx context.Context, rawActivities []*admin.Activ
 			}
 
 			if call.SourceName == "" {
-				if contact, ok := c.contactByPhoneNumber[call.Source]; ok {
+				if contact, ok := c.contactByPhoneNumber[formatPhoneNumber(call.Source)]; ok {
 					call.SourceName = contact.Name
 					call.SourceLink = contact.Link
 				}
 			}
 			if call.DestinationName == "" {
-				if contact, ok := c.contactByPhoneNumber[call.Destination]; ok {
+				if contact, ok := c.contactByPhoneNumber[formatPhoneNumber(call.Destination)]; ok {
 					call.DestinationName = contact.Name
 					call.DestinationLink = contact.Link
 				}
