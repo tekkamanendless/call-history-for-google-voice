@@ -898,6 +898,16 @@ func (c *CallsPage) buildCallRows(calls []*Call) []CallRow {
 		voicemail := false
 		incomplete := false
 		resultUser := ""
+		if call.CallDuration > 0 {
+			incomplete = false
+
+			switch row.Direction {
+			case DirectionIn:
+				resultUser = call.DestinationName
+			case DirectionOut:
+				resultUser = call.SourceName
+			}
+		}
 		for _, call := range call.Calls {
 			if call.EventName == "RING_GROUP_VOICEMAIL_RECEIVED" {
 				voicemail = true
