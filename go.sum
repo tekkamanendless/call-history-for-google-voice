@@ -10,8 +10,10 @@ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UF
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
 github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=
 github.com/felixge/httpsnoop v1.1.0/go.mod h1:Zqxgdd+1Rkcz8euOqdr7lqgCRJztwr5hp9vDSi5UZCE=
-github.com/go-app-blazar/blazar v0.5.6 h1:sg/ZKiWfTHvbUoLICgOtFN5DuBm9Gj1B3EYfRia2QwA=
-github.com/go-app-blazar/blazar v0.5.6/go.mod h1:dF015dmM18r7vlxviF6upT35PP7h4G54exX4+ZzYOAE=
+github.com/go-app-blazar/appvalue v0.1.4 h1:Pm8JxKeEUNaQdZIPCSo4VeJAwzN1vmCUPohunKVV9oA=
+github.com/go-app-blazar/appvalue v0.1.4/go.mod h1:j+4uEiA6diM6WSMmPXgVQM5PkHtdrGE/GkjoYYHv++o=
+github.com/go-app-blazar/blazar v0.5.11 h1:z3iROWrCGlp9MDThwujk9ulW3AcCKueFdNQ+MkD9Wp0=
+github.com/go-app-blazar/blazar v0.5.11/go.mod h1:pmFNS+AE/lC7rqMf9Z+YP6M/5GI8lwFmnabxyJc+o1s=
 github.com/go-app-blazar/googleoauthjs v0.1.1 h1:m+qtiU5en+o/MNRrWH6JBCd/RuBCkq188hqmUYb7PkQ=
 github.com/go-app-blazar/googleoauthjs v0.1.1/go.mod h1:Tk8g+P4Bk6vKtCOnKk5Mlv556PAM51GzSfTEaH+ece0=
 github.com/go-app-blazar/router v0.1.2 h1:dKy+a3MZqKG/GNQ+Dg/3wcEVoIy4x4qwgdph02OvIOU=
@@ -37,10 +39,10 @@ github.com/googleapis/gax-go/v2 v2.26.2 h1:ydkmNXxj7bEmmeK5AihkKnWxyOyBR9TDebvp5
 github.com/googleapis/gax-go/v2 v2.26.2/go.mod h1:sMKqnMesnKH+3wiRJROcttA+cJoZoGbZl1vDQ8XYtGk=
 github.com/joho/godotenv v1.5.1 h1:7eLL/+HRGLY0ldzfGMeQkb7vMd0as4CfYvUVzLqw0N0=
 github.com/joho/godotenv v1.5.1/go.mod h1:f4LDr5Voq0i2e/R5DDNOoa2zzDfwtkZa6DnEwAbqwq4=
-github.com/lmittmann/tint v1.1.3 h1:Hv4EaHWXQr+GTFnOU4VKf8UvAtZgn0VuKT+G0wFlO3I=
-github.com/lmittmann/tint v1.1.3/go.mod h1:HIS3gSy7qNwGCj+5oRjAutErFBl4BzdQP6cJZ0NfMwE=
-github.com/mattn/go-isatty v0.0.22 h1:j8l17JJ9i6VGPUFUYoTUKPSgKe/83EYU2zBC7YNKMw4=
-github.com/mattn/go-isatty v0.0.22/go.mod h1:ZXfXG4SQHsB/w3ZeOYbR0PrPwLy+n6xiMrJlRFqopa4=
+github.com/lmittmann/tint v1.2.1 h1:zOadah+f+nSm3jZM044jOsqh0+vSfgG/d9Ota9a/TLE=
+github.com/lmittmann/tint v1.2.1/go.mod h1:HIS3gSy7qNwGCj+5oRjAutErFBl4BzdQP6cJZ0NfMwE=
+github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=
+github.com/mattn/go-isatty v0.0.24/go.mod h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI3HqDio6A=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/tekkamanendless/fork-of-maxence-charriere-go-app/v11 v11.0.0-20261117190221-c2d33e0d7417 h1:F5ZuKjV1nOwX5FSOHo5cZvlvVVcjWlk4mMWc4o7aqH8=

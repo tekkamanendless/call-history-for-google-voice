@@ -3,13 +3,13 @@ module github.com/tekkamanendless/call-history-for-google-voice
 go 1.26.2
 
 require (
-	github.com/go-app-blazar/blazar v0.5.6
+	github.com/go-app-blazar/blazar v0.5.11
 	github.com/go-app-blazar/googleoauthjs v0.1.1
 	github.com/go-app-blazar/router v0.1.2
 	github.com/go-app-blazar/tabler-font v0.1.2
 	github.com/joho/godotenv v1.5.1
-	github.com/lmittmann/tint v1.1.3
-	github.com/mattn/go-isatty v0.0.22
+	github.com/lmittmann/tint v1.2.1
+	github.com/mattn/go-isatty v0.0.24
 	github.com/maxence-charriere/go-app/v11 v11.1.5
 	github.com/tekkamanendless/googlecontactsfeed v0.2.3
 	github.com/tekkamanendless/httperror v1.0.1
@@ -25,6 +25,7 @@ require (
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
+	github.com/go-app-blazar/appvalue v0.1.4 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/google/s2a-go v0.1.11 // indirect

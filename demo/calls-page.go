@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/go-app-blazar/blazar/blazar"
+	"github.com/go-app-blazar/blazar/htmlelement"
 	"github.com/go-app-blazar/blazar/htmlevent"
 	"github.com/go-app-blazar/googleoauthjs"
 	"github.com/go-app-blazar/tabler-font"
@@ -766,7 +767,7 @@ func (c *CallsPage) renderCallTable(callRows []CallRow) app.UI {
 								}()).
 								DataSet("phone-number", row.Source).
 								OnClick(func(ctx app.Context, e htmlevent.MouseEvent) {
-									phoneNumber := e.Target.Call("closest", ".filter-icon").Get("dataset").Get("phoneNumber").String()
+									phoneNumber := e.Target.(htmlelement.HTMLElement).Closest(".filter-icon").(htmlelement.HTMLElement).Dataset().Get("phoneNumber")
 
 									if c.filter.PhoneNumber == phoneNumber {
 										c.filter.PhoneNumber = ""
@@ -809,7 +810,7 @@ func (c *CallsPage) renderCallTable(callRows []CallRow) app.UI {
 								}()).
 								DataSet("phone-number", row.Destination).
 								OnClick(func(ctx app.Context, e htmlevent.MouseEvent) {
-									phoneNumber := e.Target.Call("closest", ".filter-icon").Get("dataset").Get("phoneNumber").String()
+									phoneNumber := e.Target.(htmlelement.Element).Closest(".filter-icon").(htmlelement.HTMLElement).Dataset().Get("phoneNumber")
 
 									if c.filter.PhoneNumber == phoneNumber {
 										c.filter.PhoneNumber = ""
