@@ -9,7 +9,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/go-app-blazar/blazar/blazar"
 	"github.com/go-app-blazar/blazar/blazarapp"
 	"github.com/go-app-blazar/googleoauthjs/plugin/googleoauth"
 	"github.com/go-app-blazar/router"
@@ -116,8 +115,7 @@ func main() {
 		router.Route{
 			Path: "/",
 			Component: func() app.Composer {
-				return blazar.MainLayout().
-					HeadlineText("Call History for Google Voice")
+				return &demo.Layout{}
 			},
 			Children: []router.Route{
 				{
