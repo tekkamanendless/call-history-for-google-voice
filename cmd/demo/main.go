@@ -114,7 +114,7 @@ func main() {
 	router.Register(ctx,
 		router.Route{
 			Path: "/",
-			Component: func() app.Composer {
+			Layout: func() router.Layout {
 				return &demo.Layout{}
 			},
 			Children: []router.Route{
