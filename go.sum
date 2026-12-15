@@ -12,12 +12,12 @@ github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeO
 github.com/felixge/httpsnoop v1.1.0/go.mod h1:Zqxgdd+1Rkcz8euOqdr7lqgCRJztwr5hp9vDSi5UZCE=
 github.com/go-app-blazar/appvalue v0.1.4 h1:Pm8JxKeEUNaQdZIPCSo4VeJAwzN1vmCUPohunKVV9oA=
 github.com/go-app-blazar/appvalue v0.1.4/go.mod h1:j+4uEiA6diM6WSMmPXgVQM5PkHtdrGE/GkjoYYHv++o=
-github.com/go-app-blazar/blazar v0.5.11 h1:z3iROWrCGlp9MDThwujk9ulW3AcCKueFdNQ+MkD9Wp0=
-github.com/go-app-blazar/blazar v0.5.11/go.mod h1:pmFNS+AE/lC7rqMf9Z+YP6M/5GI8lwFmnabxyJc+o1s=
+github.com/go-app-blazar/blazar v0.6.0 h1:bFAoUByLjZdE1L3gPKr2QNY7zvcsICAINBIiYFKjBiE=
+github.com/go-app-blazar/blazar v0.6.0/go.mod h1:6s3BHb7hACKR+Ylxn9xPKetIJHxSifJeFpvg/+eIL2I=
 github.com/go-app-blazar/googleoauthjs v0.1.1 h1:m+qtiU5en+o/MNRrWH6JBCd/RuBCkq188hqmUYb7PkQ=
 github.com/go-app-blazar/googleoauthjs v0.1.1/go.mod h1:Tk8g+P4Bk6vKtCOnKk5Mlv556PAM51GzSfTEaH+ece0=
-github.com/go-app-blazar/router v0.1.2 h1:dKy+a3MZqKG/GNQ+Dg/3wcEVoIy4x4qwgdph02OvIOU=
-github.com/go-app-blazar/router v0.1.2/go.mod h1:yY7DcUn3ToFdcNAGeyx0v8LjikiTu3WJ1XkQiEIlJRY=
+github.com/go-app-blazar/router v0.2.0 h1:soR9XvCqlzJJGakHCVjyGrLRkRQS2XUT2sVRLzOgjkM=
+github.com/go-app-blazar/router v0.2.0/go.mod h1:yY7DcUn3ToFdcNAGeyx0v8LjikiTu3WJ1XkQiEIlJRY=
 github.com/go-app-blazar/tabler-font v0.1.2 h1:SFziEEstOuQCsvXmZNS6vRZ3yuOomfY6Kjwq+LsPTP4=
 github.com/go-app-blazar/tabler-font v0.1.2/go.mod h1:flnJCrnT4kVwQDVh2v4OAoYTBopkPrfVFDxfnDFSvOo=
 github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=

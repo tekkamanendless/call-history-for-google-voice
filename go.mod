@@ -3,9 +3,9 @@ module github.com/tekkamanendless/call-history-for-google-voice
 go 1.26.2
 
 require (
-	github.com/go-app-blazar/blazar v0.5.11
+	github.com/go-app-blazar/blazar v0.6.0
 	github.com/go-app-blazar/googleoauthjs v0.1.1
-	github.com/go-app-blazar/router v0.1.2
+	github.com/go-app-blazar/router v0.2.0
 	github.com/go-app-blazar/tabler-font v0.1.2
 	github.com/joho/godotenv v1.5.1
 	github.com/lmittmann/tint v1.2.1
